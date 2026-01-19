@@ -3,7 +3,7 @@ import classes from './App.module.css'
 function App() {
   return (
     <div className={`${classes.app}`}>
-      <div className={`${classes.panel}`}>
+      <div className={`${classes.header} ${classes.panel}`}>
         <div>
           <h1>Lorem ipsum generator</h1>
           <p>
