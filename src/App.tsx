@@ -1,20 +1,22 @@
 import { useState } from 'react'
 import classes from './App.module.css'
-import rawLorem from './assets/lorem.txt?raw'
 
-type ChunkSize = 'small' | 'medium' | 'large';
-type ChunkDefinitions = {
-  tag: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'ul' | 'ol' | 'blockquote';
-  size: ChunkSize;
-}
+import type { ChunkSize, ChunkTag, ChunkProps } from './Chunk'
+import Chunk from './Chunk'
+import ChunkControl from './ChunkControl'
 
 function App() {
-  console.log(rawLorem.split(' '))
-  const [chunkDefinitions, setChunkDefinitions] = useState<ChunkDefinitions[]>([])
+  const [chunks, setChunks] = useState<ChunkProps[]>([])
   const [selectedChunkSize, setSelectedChunkSize] = useState<ChunkSize>('medium')
+  const [nextChunkId, setNextChunkId] = useState<number>(0);
 
-  const appendChunkOption = (options: ChunkDefinitions) => {
-    setChunkDefinitions(chunkDefinitions.concat(options))
+  const addChunk = (tag: ChunkTag) => {
+    setChunks(chunks.concat({
+      id: nextChunkId,
+      tag,
+      size: selectedChunkSize
+    }))
+    setNextChunkId(nextChunkId + 1)
   }
 
   return (
@@ -38,26 +40,29 @@ function App() {
         </div>
         <div>
           <div>
-            <button onClick={() => appendChunkOption({ tag: 'h1', size: selectedChunkSize })}>h1</button>
-            <button onClick={() => appendChunkOption({ tag: 'h2', size: selectedChunkSize })}>h2</button>
-            <button onClick={() => appendChunkOption({ tag: 'h3', size: selectedChunkSize })}>h3</button>
-            <button onClick={() => appendChunkOption({ tag: 'h4', size: selectedChunkSize })}>h4</button>
+            <button onClick={() => addChunk('h1')}>h1</button>
+            <button onClick={() => addChunk('h2')}>h2</button>
+            <button onClick={() => addChunk('h3')}>h3</button>
+            <button onClick={() => addChunk('h4')}>h4</button>
           </div>
           <div>
-            <button onClick={() => appendChunkOption({ tag: 'p', size: selectedChunkSize })}>p</button>
-            <button onClick={() => appendChunkOption({ tag: 'ul', size: selectedChunkSize })}>ul</button>
-            <button onClick={() => appendChunkOption({ tag: 'ol', size: selectedChunkSize })}>ol</button>
-            <button onClick={() => appendChunkOption({ tag: 'blockquote', size: selectedChunkSize })}>blockquote</button>
+            <button onClick={() => addChunk('p')}>p</button>
+            <button onClick={() => addChunk('ul')}>ul</button>
+            <button onClick={() => addChunk('ol')}>ol</button>
+            <button onClick={() => addChunk('blockquote')}>blockquote</button>
           </div>
         </div>
+        <hr />
         <div>
-          {chunkDefinitions.map(chunkOption =>
-            <div>{JSON.stringify(chunkOption, null, 2)}</div>
+          {chunks.map(({id, ...props}) =>
+            <ChunkControl key={id} id={id} {...props}></ChunkControl>
           )}
         </div>
       </div>
       <div className={`${classes.output} ${classes.panel}`}>
-        Output
+        {chunks.map(({id, ...props}) =>
+          <Chunk key={id} id={id} {...props}></Chunk>
+        )}
       </div>
     </div>
   )
