@@ -21,7 +21,7 @@
 }
 
 .panel {
-  background-color: lightblue;
-  border: 1px solid cadetblue;
+  border: 0.125rem solid currentColor;
+  border-radius: 0.25rem;
   padding: 1rem;
 }
