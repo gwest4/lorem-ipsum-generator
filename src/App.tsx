@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import classes from './App.module.css'
 
-import type { ChunkSize, ChunkTag, ChunkProps } from './Chunk'
 import Chunk from './Chunk'
+import type { ChunkSize, ChunkTag } from './Chunk'
 import ChunkControl from './ChunkControl'
+import type { ChunkControlProps } from './ChunkControl'
 
 function App() {
-  const [chunks, setChunks] = useState<ChunkProps[]>([])
+  const [chunks, setChunks] = useState<ChunkControlProps[]>([])
   const [selectedChunkSize, setSelectedChunkSize] = useState<ChunkSize>('medium')
   const [nextChunkId, setNextChunkId] = useState<number>(0);
 
@@ -61,7 +62,7 @@ function App() {
       </div>
       <div className={`${classes.output} ${classes.panel}`}>
         {chunks.map(({id, ...props}) =>
-          <Chunk key={id} id={id} {...props}></Chunk>
+          <Chunk key={id} {...props}></Chunk>
         )}
       </div>
     </div>
