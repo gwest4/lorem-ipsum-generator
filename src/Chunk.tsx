@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
-import Generator from './generator';
+import Generator, { type GeneratorWordCount } from './generator';
+import { getRandomInt } from './utils';
 
 export type ChunkSize = 'small' | 'medium' | 'large';
 
@@ -12,6 +13,12 @@ export type ChunkProps = {
 }
 
 type ChunkBase = (props: ChunkProps) => ReactNode
+
+type WordCountConfig = {
+  small: GeneratorWordCount;
+  medium: GeneratorWordCount;
+  large: GeneratorWordCount;
+}
 
 export default function Chunk(props: ChunkProps) {
   const { tag } = props;
@@ -38,18 +45,18 @@ export default function Chunk(props: ChunkProps) {
   return <Component {...props}></Component>
 }
 
+const paragraphWordCountConfig: WordCountConfig = {
+  small: 20,
+  medium: 60,
+  large: 120,
+}
 function ParagraphChunk(props: ChunkProps) {
   const { size, startWithLoremIpsum } = props;
   const text = useMemo(() => {
-    const wordCount = (() => {
-      if (size === 'large')
-        return 120;
-      if (size === 'medium')
-        return 60;
-      return 20;
-    })()
+    const wordCount = paragraphWordCountConfig[size];
     const generator = new Generator()
-    return generator.getWords(wordCount, {
+    return generator.getWords({
+      wordCount,
       startWithLoremIpsum,
       capitalize: true,
     });
@@ -60,30 +67,86 @@ function ParagraphChunk(props: ChunkProps) {
   )
 }
 
+const blockquoteWordCountConfig: WordCountConfig = {
+  small: 10,
+  medium: 30,
+  large: 60,
+}
 function BlockquoteChunk(props: ChunkProps) {
-  const { size } = props;
+  const { size, startWithLoremIpsum } = props;
+  const text = useMemo(() => {
+    const wordCount = blockquoteWordCountConfig[size];
+    const generator = new Generator()
+    return generator.getWords({
+      wordCount,
+      startWithLoremIpsum,
+      capitalize: true,
+    });
+  }, [size, startWithLoremIpsum]);
   return (
     <blockquote>
-      <p>This is a {size} blockquote - George</p>
+      <p>{text}</p>
     </blockquote>
   )
 }
 
+const headingWordCountConfig: WordCountConfig = {
+  small: 4,
+  medium: 12,
+  large: 24,
+}
 function HeadingChunk(props: ChunkProps) {
-  const { tag, size } = props;
+  const { tag, size, startWithLoremIpsum } = props;
+  const text = useMemo(() => {
+    const wordCount = headingWordCountConfig[size];
+    const generator = new Generator()
+    return generator.getWords({
+      wordCount,
+      startWithLoremIpsum,
+      capitalize: true,
+    });
+  }, [size, startWithLoremIpsum]);
   const Component = tag
   return (
-    <Component>Lorem ipsum dolor sit amut ({size})</Component>
+    <Component>{text}</Component>
   )
 }
 
+const listItemCountConfig: WordCountConfig = {
+  small: 2,
+  medium: { min: 3, max: 6},
+  large: { min: 6, max: 10},
+}
 function ListChunk(props: ChunkProps) {
   const { tag, size } = props;
+  const listItems = useMemo(() => {
+    const count = listItemCountConfig[size];
+    const listItemCount = typeof count === 'number'
+      ? count
+      : getRandomInt(count.min, count.max);
+    return [...Array(listItemCount).keys()].map((idx) =>
+      <ListItemChunk startWithLoremIpsum={idx === 0}></ListItemChunk>
+    );
+  }, [size])
   const Component = tag
   return (
     <Component>
-      <li>Lorem ipsum</li>
-      <li>Dolor sit amut ({size})</li>
+      {listItems}
     </Component>
+  )
+}
+
+function ListItemChunk(props: { startWithLoremIpsum: boolean }) {
+  const { startWithLoremIpsum } = props;
+  const text = useMemo(() => {
+    const generator = new Generator()
+    return generator.getWords({
+      wordCount: { min: 3, max: 12 },
+      startWithLoremIpsum,
+      capitalize: true,
+    });
+  }, [startWithLoremIpsum]);
+  return (
+    <li>{text}</li>
   )
 }
