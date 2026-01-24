@@ -1,0 +1,8 @@
+.chunkControl {
+  display: flex;
+  justify-content: space-between;
+}
+
+.button {
+  font-size: 0.5em;
+}

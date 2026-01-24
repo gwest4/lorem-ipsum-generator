@@ -1,11 +1,22 @@
 import type { ChunkProps } from "./Chunk";
+import classes from './ChunkControl.module.css'
 
-export type ChunkControlProps = ChunkProps & {
+export type ChunkControlType = ChunkProps & {
   id: number;
 }
 
+export type ChunkControlProps = ChunkControlType & {
+  onDelete: (id: number) => void;
+}
+
 function ChunkControl(props: ChunkControlProps) {
-  return <div>{JSON.stringify(props, null, 2)}</div>
+  const { id, tag, size, onDelete } = props;
+  return (
+    <div className={`${classes.chunkControl}`}>
+      <span>{tag}: {size}</span>
+      <button className={`${classes.button}`} onClick={() => onDelete(id)}>❌</button>
+    </div>
+  )
 }
 
 export default ChunkControl

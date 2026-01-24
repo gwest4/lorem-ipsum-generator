@@ -4,12 +4,16 @@ import classes from './App.module.css'
 import Chunk from './Chunk'
 import type { ChunkSize, ChunkTag } from './Chunk'
 import ChunkControl from './ChunkControl'
-import type { ChunkControlProps } from './ChunkControl'
+import type { ChunkControlType, ChunkControlProps } from './ChunkControl'
 
 function App() {
-  const [chunks, setChunks] = useState<ChunkControlProps[]>([])
+  const [chunks, setChunks] = useState<ChunkControlType[]>([])
   const [selectedChunkSize, setSelectedChunkSize] = useState<ChunkSize>('medium')
   const [nextChunkId, setNextChunkId] = useState<number>(0);
+
+  const onDelete = (idToDelete: ChunkControlProps['id']) => {
+    setChunks(chunks.filter((chunk) => chunk.id !== idToDelete))
+  }
 
   const addChunk = (tag: ChunkTag) => {
     setChunks(chunks.concat({
@@ -54,9 +58,14 @@ function App() {
           </div>
         </div>
         <hr />
+        {chunks.length > 0 && (
+          <div>
+            <button onClick={() => setChunks([])}>clear</button>
+          </div>
+        )}
         <div>
           {chunks.map(({id, ...props}) =>
-            <ChunkControl key={id} id={id} {...props}></ChunkControl>
+            <ChunkControl key={id} id={id} onDelete={onDelete} {...props}></ChunkControl>
           )}
         </div>
       </div>
