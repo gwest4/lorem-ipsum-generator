@@ -46,9 +46,9 @@ export default function Chunk(props: ChunkProps) {
 }
 
 const paragraphWordCountConfig: WordCountConfig = {
-  small: 20,
-  medium: 60,
-  large: 120,
+  small: { min: 10, max: 20},
+  medium: { min: 50, max: 70},
+  large: { min: 100, max: 120},
 }
 function ParagraphChunk(props: ChunkProps) {
   const { size, startWithLoremIpsum } = props;
@@ -68,9 +68,9 @@ function ParagraphChunk(props: ChunkProps) {
 }
 
 const blockquoteWordCountConfig: WordCountConfig = {
-  small: 10,
-  medium: 30,
-  large: 60,
+  small: { min: 5, max: 15},
+  medium: { min: 20, max: 40},
+  large: { min: 50, max: 70},
 }
 function BlockquoteChunk(props: ChunkProps) {
   const { size, startWithLoremIpsum } = props;
@@ -91,9 +91,9 @@ function BlockquoteChunk(props: ChunkProps) {
 }
 
 const headingWordCountConfig: WordCountConfig = {
-  small: 4,
-  medium: 12,
-  large: 24,
+  small: { min: 3, max: 6},
+  medium: { min: 6, max: 12},
+  large: { min: 12, max: 24},
 }
 function HeadingChunk(props: ChunkProps) {
   const { tag, size, startWithLoremIpsum } = props;
