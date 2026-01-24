@@ -125,7 +125,7 @@ function ListChunk(props: ChunkProps) {
       ? count
       : getRandomInt(count.min, count.max);
     return [...Array(listItemCount).keys()].map((idx) =>
-      <ListItemChunk startWithLoremIpsum={idx === 0}></ListItemChunk>
+      <ListItemChunk key={idx} startWithLoremIpsum={idx === 0}/>
     );
   }, [size])
   const Component = tag
