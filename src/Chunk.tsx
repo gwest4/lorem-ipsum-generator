@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import loremRaw from './assets/lorem.txt?raw'
+import Generator from './generator';
 
 export type ChunkSize = 'small' | 'medium' | 'large';
 
@@ -8,6 +8,7 @@ export type ChunkTag = 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'ul' | 'ol' | 'blockquo
 export type ChunkProps = {
   tag: ChunkTag;
   size: ChunkSize;
+  startWithLoremIpsum?: boolean;
 }
 
 type ChunkBase = (props: ChunkProps) => ReactNode
@@ -38,9 +39,24 @@ export default function Chunk(props: ChunkProps) {
 }
 
 function ParagraphChunk(props: ChunkProps) {
-  const { size } = props;
+  const { size, startWithLoremIpsum } = props;
+  const text = useMemo(() => {
+    const wordCount = (() => {
+      if (size === 'large')
+        return 120;
+      if (size === 'medium')
+        return 60;
+      return 20;
+    })()
+    const generator = new Generator()
+    return generator.getWords(wordCount, {
+      startWithLoremIpsum,
+      capitalize: true,
+    });
+  }, [size, startWithLoremIpsum])
+
   return (
-    <p>Lorem ipsum dolor sit amut ({size})</p>
+    <p>{text}</p>
   )
 }
 
