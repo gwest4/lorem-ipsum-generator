@@ -1,6 +1,8 @@
-*, *:before, *:after {
+*,
+*:before,
+*:after {
   /* Chrome 9-, Safari 5-, iOS 4.2-, Android 3-, Blackberry 7- */
-  -webkit-box-sizing: border-box; 
+  -webkit-box-sizing: border-box;
 
   /* Firefox (desktop or Android) 28- */
   -moz-box-sizing: border-box;
@@ -11,8 +13,8 @@
 
 :root {
   color: #052;
-  background-color: #AFD;
-  
+  background-color: #afd;
+
   font-family: "Lora", serif;
   font-optical-sizing: auto;
   font-weight: normal;
