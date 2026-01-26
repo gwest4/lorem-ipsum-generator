@@ -63,14 +63,14 @@ function ParagraphChunk(props: ChunkProps) {
   const text = useMemo(() => {
     const wordCount = paragraphWordCountConfig[size];
     const generator = new Generator();
-    return generator.getWords({
+    return generator.generateHtml({
       wordCount,
       startWithLoremIpsum,
       capitalize: true,
     });
   }, [size, startWithLoremIpsum]);
 
-  return <p>{text}</p>;
+  return <p dangerouslySetInnerHTML={{ __html: text }}></p>;
 }
 
 const blockquoteWordCountConfig: WordCountConfig = {
@@ -83,7 +83,7 @@ function BlockquoteChunk(props: ChunkProps) {
   const text = useMemo(() => {
     const wordCount = blockquoteWordCountConfig[size];
     const generator = new Generator();
-    return generator.getWords({
+    return generator.generateHtml({
       wordCount,
       startWithLoremIpsum,
       capitalize: true,
@@ -91,7 +91,7 @@ function BlockquoteChunk(props: ChunkProps) {
   }, [size, startWithLoremIpsum]);
   return (
     <blockquote>
-      <p>{text}</p>
+      <p dangerouslySetInnerHTML={{ __html: text }}></p>
     </blockquote>
   );
 }
@@ -106,14 +106,14 @@ function HeadingChunk(props: ChunkProps) {
   const text = useMemo(() => {
     const wordCount = headingWordCountConfig[size];
     const generator = new Generator();
-    return generator.getWords({
+    return generator.generateHtml({
       wordCount,
       startWithLoremIpsum,
       capitalize: true,
     });
   }, [size, startWithLoremIpsum]);
   const Component = tag;
-  return <Component>{text}</Component>;
+  return <Component dangerouslySetInnerHTML={{ __html: text }}></Component>;
 }
 
 const listItemCountConfig: WordCountConfig = {
@@ -139,11 +139,11 @@ function ListItemChunk(props: { startWithLoremIpsum: boolean }) {
   const { startWithLoremIpsum } = props;
   const text = useMemo(() => {
     const generator = new Generator();
-    return generator.getWords({
+    return generator.generateHtml({
       wordCount: { min: 3, max: 12 },
       startWithLoremIpsum,
       capitalize: true,
     });
   }, [startWithLoremIpsum]);
-  return <li>{text}</li>;
+  return <li dangerouslySetInnerHTML={{ __html: text }}></li>;
 }
