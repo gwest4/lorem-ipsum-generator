@@ -1,5 +1,4 @@
 import { useState } from "react";
-import classes from "./App.module.css";
 
 import Chunk from "./Chunk";
 import type { ChunkSize, ChunkTag } from "./Chunk";
@@ -28,14 +27,14 @@ function App() {
   };
 
   return (
-    <div className={`${classes.app}`}>
-      <div className={`${classes.header}`}>
+    <div>
+      <div>
         <div>
           <h1>Local ipsum generator</h1>
           <p>Generate your lorem ipsum content, all on-device.</p>
         </div>
       </div>
-      <div className={`${classes.controls} ${classes.panel}`}>
+      <div>
         <div>
           <input
             type="radio"
@@ -96,7 +95,7 @@ function App() {
           ))}
         </div>
       </div>
-      <div className={`${classes.output} ${classes.panel}`}>
+      <div>
         {chunks.map(({ id, ...props }) => (
           <Chunk key={id} {...props}></Chunk>
         ))}
