@@ -15,9 +15,7 @@ function ChunkControl(props: ChunkControlProps) {
       <span>
         {tag}: {size}
       </span>
-      <button onClick={() => onDelete(id)}>
-        ❌
-      </button>
+      <button onClick={() => onDelete(id)}>❌</button>
     </div>
   );
 }

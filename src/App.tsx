@@ -3,7 +3,10 @@ import { useState } from "react";
 import Chunk from "./components/Chunk";
 import type { ChunkSize, ChunkTag } from "./components/Chunk";
 import ChunkControl from "./components/ChunkControl";
-import type { ChunkControlType, ChunkControlProps } from "./components/ChunkControl";
+import type {
+  ChunkControlType,
+  ChunkControlProps,
+} from "./components/ChunkControl";
 
 function App() {
   const [chunks, setChunks] = useState<ChunkControlType[]>([]);
@@ -27,7 +30,7 @@ function App() {
   };
 
   return (
-    <div>
+    <main className="responsive">
       <div>
         <div>
           <h1>Local Ipsum</h1>
@@ -100,7 +103,7 @@ function App() {
           <Chunk key={id} {...props}></Chunk>
         ))}
       </div>
-    </div>
+    </main>
   );
 }
 
