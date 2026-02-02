@@ -30,7 +30,7 @@ function App() {
     <div>
       <div>
         <div>
-          <h1>Local ipsum generator</h1>
+          <h1>Local Ipsum</h1>
           <p>Generate your lorem ipsum content, all on-device.</p>
         </div>
       </div>
