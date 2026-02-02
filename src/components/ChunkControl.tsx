@@ -1,4 +1,4 @@
-import type { ChunkProps } from "./Chunk";
+import type { ChunkProps } from "./components/Chunk";
 
 export type ChunkControlType = ChunkProps & {
   id: number;

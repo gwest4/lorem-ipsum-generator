@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from "react";
-import Generator, { type GeneratorWordCount } from "./Generator";
-import { getRandomInt } from "./utils";
+import Generator, { type GeneratorWordCount } from "../Generator";
+import { getRandomInt } from "../utils";
 
 export type ChunkSize = "small" | "medium" | "large";
 

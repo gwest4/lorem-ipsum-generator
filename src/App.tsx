@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-import Chunk from "./Chunk";
-import type { ChunkSize, ChunkTag } from "./Chunk";
-import ChunkControl from "./ChunkControl";
-import type { ChunkControlType, ChunkControlProps } from "./ChunkControl";
+import Chunk from "./components/Chunk";
+import type { ChunkSize, ChunkTag } from "./components/Chunk";
+import ChunkControl from "./components/ChunkControl";
+import type { ChunkControlType, ChunkControlProps } from "./components/ChunkControl";
 
 function App() {
   const [chunks, setChunks] = useState<ChunkControlType[]>([]);
