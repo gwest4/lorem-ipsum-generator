@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import Chunk from "./components/Chunk";
-import type { ChunkProps, ChunkTag } from "./components/Chunk";
+import type { ChunkProps } from "./components/Chunk";
 import type {
   ChunkControlType,
   ChunkControlProps,
@@ -32,12 +32,6 @@ function App() {
 
   return (
     <main className="responsive">
-      <div>
-        <div>
-          <h1>Local Ipsum</h1>
-          <p>Generate your lorem ipsum content, all on-device.</p>
-        </div>
-      </div>
       <ChunkControls
         chunks={chunks}
         onAdd={addChunk}
