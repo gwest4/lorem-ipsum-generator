@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import Chunk from "./components/Chunk";
-import type { ChunkProps } from "./components/Chunk";
+import type { ChunkProps, ChunkTag } from "./components/Chunk";
 import type {
   ChunkControlType,
   ChunkControlProps,
@@ -9,8 +9,15 @@ import type {
 import ChunkControls from "./components/ChunkControls";
 
 function App() {
-  const [chunks, setChunks] = useState<ChunkControlType[]>([]);
-  const [nextChunkId, setNextChunkId] = useState<number>(0);
+  const [chunks, setChunks] = useState<ChunkControlType[]>(
+    ["h2", "p", "p", "h3", "p", "ul", "p"].map((tag, index) => ({
+      id: index,
+      tag: tag as ChunkTag,
+      size: "medium",
+      startWithLoremIpsum: index === 0,
+    })),
+  );
+  const [nextChunkId, setNextChunkId] = useState<number>(chunks.length);
 
   const deleteChunk = (idToDelete: ChunkControlProps["id"]) => {
     setChunks(chunks.filter((chunk) => chunk.id !== idToDelete));
