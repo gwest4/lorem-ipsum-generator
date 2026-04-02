@@ -118,7 +118,7 @@ const getTagsFromSettings = (settings: GeneratorSettings) => {
   }
   if (insertLinks) {
     tagsToInsert.push({
-      tag: 'a href="https://example.com" target="_blank"',
+      tag: 'a href="#" class="link"',
       endTag: "a",
     });
   }
