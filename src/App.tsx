@@ -53,7 +53,7 @@ function App() {
           ))}
         </div>
       </main>
-      <footer className="fixed transparent bottom left right bottom-margin">
+      <footer className="fixed transparent bottom left right bottom-padding large-padding">
         <nav className="center-align tiny-space m l">
           <nav className="toolbar">
             <button className="transparent">
