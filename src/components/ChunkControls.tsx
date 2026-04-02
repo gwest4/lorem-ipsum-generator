@@ -67,22 +67,6 @@ export default function ChunkControls(props: ChunkControlsProps) {
           <button onClick={() => addChunk("blockquote")}>blockquote</button>
         </div>
       </div>
-      <hr />
-      {chunks.length > 0 && (
-        <div>
-          <button onClick={onClear}>clear</button>
-        </div>
-      )}
-      <div>
-        {chunks.map(({ id, ...props }) => (
-          <ChunkControl
-            key={id}
-            id={id}
-            onDelete={onDelete}
-            {...props}
-          ></ChunkControl>
-        ))}
-      </div>
     </div>
   );
 }

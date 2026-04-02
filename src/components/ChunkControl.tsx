@@ -6,10 +6,11 @@ export type ChunkControlType = ChunkProps & {
 
 export type ChunkControlProps = ChunkControlType & {
   onDelete: (id: number) => void;
+  onUpdate: (id: number, opts: ChunkProps) => void;
 };
 
 function ChunkControl(props: ChunkControlProps) {
-  const { id, tag, size, onDelete } = props;
+  const { id, tag, size, onDelete, onUpdate } = props;
   return (
     <div>
       <span>
