@@ -9,15 +9,23 @@ import type {
 import ChunkControls from "./components/ChunkControls";
 import Welcome from "./components/Welcome";
 
+const DEFAULT_CHUNKS: ChunkControlType[] = [
+  "h2",
+  "p",
+  "p",
+  "h3",
+  "p",
+  "ul",
+  "p",
+].map((tag, index) => ({
+  id: index,
+  tag: tag as ChunkTag,
+  size: "medium",
+  startWithLoremIpsum: index === 0,
+}));
+
 function App() {
-  const [chunks, setChunks] = useState<ChunkControlType[]>(
-    ["h2", "p", "p", "h3", "p", "ul", "p"].map((tag, index) => ({
-      id: index,
-      tag: tag as ChunkTag,
-      size: "medium",
-      startWithLoremIpsum: index === 0,
-    })),
-  );
+  const [chunks, setChunks] = useState<ChunkControlType[]>(DEFAULT_CHUNKS);
   const [nextChunkId, setNextChunkId] = useState<number>(chunks.length);
 
   const deleteChunk = (idToDelete: ChunkControlProps["id"]) => {
@@ -38,6 +46,10 @@ function App() {
     setChunks([]);
   };
 
+  const resetChunks = () => {
+    setChunks(DEFAULT_CHUNKS);
+  };
+
   return (
     <>
       <Welcome />
@@ -46,6 +58,7 @@ function App() {
           chunks={chunks}
           onAdd={addChunk}
           onDelete={deleteChunk}
+          onClear={clearChunks}
         ></ChunkControls>
         <div className="border small-round large-padding">
           {chunks.map(({ id, ...props }) => (
@@ -56,11 +69,15 @@ function App() {
       <footer className="fixed transparent bottom left right bottom-padding large-padding">
         <nav className="center-align tiny-space m l">
           <nav className="toolbar">
-            <button className="transparent">
+            <button className="transparent" onClick={resetChunks}>
               <i>refresh</i>
-              <span>Generate</span>
+              <span>Reset</span>
             </button>
-            <button className="transparent" onClick={clearChunks} disabled={chunks.length === 0}>
+            <button
+              className="transparent"
+              onClick={clearChunks}
+              disabled={chunks.length === 0}
+            >
               <i>close</i>
               <div>Clear</div>
             </button>
